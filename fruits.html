@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freshora - Fruits</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f7;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:linear-gradient(135deg,#1abc9c,#16a085);
+    color:white;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.logo{
+    font-size:26px;
+}
+
+/* PAGE TITLE */
+.page-title{
+    text-align:center;
+    padding:40px 20px;
+    background:white;
+}
+
+.page-title h1{
+    color:#16a085;
+    font-size:36px;
+}
+
+/* PRODUCTS GRID */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:40px 80px;
+}
+
+.product-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+.product-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.product-card h3{
+    margin:15px 0 5px;
+}
+
+.product-card p{
+    font-weight:bold;
+    color:#16a085;
+    margin-bottom:15px;
+}
+
+.cart-btn{
+    padding:10px 20px;
+    border:none;
+    background:#16a085;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.cart-btn:hover{
+    background:#1abc9c;
+}
+
+/* FOOTER */
+footer{
+    margin-top:40px;
+    padding:20px;
+    text-align:center;
+    background:#16a085;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Freshora </div>
+    <div>
+        <a href="home1.html">Home</a> |
+        <a href="cart.html"> Cart</a>
+    </div>
+</div>
+
+<!-- TITLE -->
+<div class="page-title">
+    <h1>Fresh Fruits Collection</h1>
+    <p>Handpicked & 100% Organic Fruits</p>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+
+    <div class="product-card">
+        <img src="apple.jpg">
+        <h3>Fresh Apple</h3>
+        <p>₹120/kg</p>
+        <button class="cart-btn" onclick="addToCart('Fresh Apple',120)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="banana.jpg">
+        <h3>Organic Banana</h3>
+        <p>₹60/dozen</p>
+        <button class="cart-btn" onclick="addToCart('Organic Banana',60)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="orange.jpg">
+        <h3>Juicy Orange</h3>
+        <p>₹100/kg</p>
+        <button class="cart-btn" onclick="addToCart('Juicy Orange',100)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="watermelon.jpg">
+        <h3>Sweet Watermelon</h3>
+        <p>₹25/kg</p>
+        <button class="cart-btn" onclick="addToCart('Sweet Watermelon',25)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="pinapple.jpg">
+        <h3>Healthy Pineapple</h3>
+        <p>₹80/kg</p>
+        <button class="cart-btn" onclick="addToCart('Healthy Pineapple',80)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="dragonfruit.jpg">
+        <h3>Fresh Dragon Fruit</h3>
+        <p>₹150/kg</p>
+        <button class="cart-btn" onclick="addToCart('Fresh Dragon Fruit',150)">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>Freshness You Can Trust. Quality You Deserve.</p>
+    <p>© 2026 Freshora | Designed by Shivanna</p>
+</footer>
+
+<script>
+
+/* ADD TO CART + REDIRECT */
+function addToCart(name, price){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            name:name,
+            price:price,
+            quantity:1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Redirect to cart page
+    window.location.href = "cart.html";
+}
+
+</script>
+
+</body>
+</html>

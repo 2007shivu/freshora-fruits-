@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freshora - Dry Fruits</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4fff9;
+        }
+
+        header {
+            background: linear-gradient(to right, #1abc9c, #16a085);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #16a085;
+            margin-bottom: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #16a085;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #1abc9c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #16a085;
+        }
+
+        footer {
+            background: #16a085;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> Freshora Dry Fruits</h1>
+    <nav>
+        <a href="home1.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Premium Quality Dry Fruits</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="almonds.jpg">
+            <h3>Almonds</h3>
+            <div class="price">₹800 / kg</div>
+            <button class="btn" onclick="addToCart('Almonds', 800)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="cashew.avif">
+            <h3>Cashews</h3>
+            <div class="price">₹900 / kg</div>
+            <button class="btn" onclick="addToCart('Cashews', 900)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="pistacho.jpg">
+            <h3>Pistachios</h3>
+            <div class="price">₹950 / kg</div>
+            <button class="btn" onclick="addToCart('Pistachios', 950)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="raisins.jpg">
+            <h3>Raisins</h3>
+            <div class="price">₹500 / kg</div>
+            <button class="btn" onclick="addToCart('Raisins', 500)">Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Freshora | Healthy Living Starts Here 💚
+</footer>
+
+<script>
+    function addToCart(name, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ name: name, price: price, quantity: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to cart!");
+    }
+</script>
+
+</body>
+</html>

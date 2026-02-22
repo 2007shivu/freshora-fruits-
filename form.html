@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>registraction form</title>
+</head>
+<body>
+    <h1>registraction form</h1>
+    <form action="/submit" method="post" style="border:solid black 1px; padding: 20px; background-color: grey; width:300px; margin-right: 500px;" ;>
+        <label for="name" style="padding-right: 25px;">Name:</label>
+        <input type="text" id="name" name="name" required placeholder="enter your name" style="border:blue; text-align: center;">
+        <br>
+        <br>
+
+        <label for="email" style="padding-right: 25px;">Email:</label>
+        <input type="email" id="email" name="email" required placeholder="enter your email" style="border: blue; text-align: center;">
+        <br>
+        <br>
+
+        <label for="password"  style="padding-right: 4px;">Password:</label>
+        <input type="password" id="password" name="password" required placeholder="enter tour password">
+        <br>
+        <br>
+
+        <label for="phone no"  style="padding-right: 20px;">Phone No:</label>
+        <input type="tel" id="phone no" name="phone no" required placeholder="enter your no">
+        <br>
+        <br>
+
+        <label for="address">Address</label>
+        <textarea name="Address" id="adress" placeholder="enter your address"></textarea><br><br>
+
+        <label for="terms and condition">i accept terms and conditions</label>
+            <input type="checkbox" id="terms and condition" name="terms and condition" required>
+            <br>
+            <br>
+
+           <label for="skills">Skills</label><br>
+           <input type="radio" id="skill1" name="Skills" value="slill1">
+           <label for="skill1">Skill1</label><br>
+           <input type="radio" id="skill2" name="Skills" value="skill2">
+           <label for="radio">Skill2</label><br>
+           <input type="radio" id="skill3" name="Skills" value="skill3">
+           <label for="skill3">Skill3</label><br>
+
+        <input type="submit" value="register" style="background-color: brown;">
+    </form>
+</body>
+</html>
+

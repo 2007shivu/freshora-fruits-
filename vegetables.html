@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freshora - Vegetables</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4fff9;
+        }
+
+        header {
+            background: linear-gradient(to right, #1abc9c, #16a085);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #16a085;
+            margin-bottom: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #16a085;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #1abc9c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #16a085;
+        }
+
+        footer {
+            background: #16a085;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> Freshora Vegetables</h1>
+    <nav>
+        <a href="home1.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Fresh & Organic Vegetables</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="tomato.jpg">
+            <h3>Tomato</h3>
+            <div class="price">₹40 / kg</div>
+            <button class="btn" onclick="addToCart('Tomato', 40)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="carrot.jpg">
+            <h3>Carrot</h3>
+            <div class="price">₹50 / kg</div>
+            <button class="btn" onclick="addToCart('Carrot', 50)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="spinach.jpg">
+            <h3>Spinach</h3>
+            <div class="price">₹30 / bunch</div>
+            <button class="btn" onclick="addToCart('Spinach', 30)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="potato.jpg">
+            <h3>Potato</h3>
+            <div class="price">₹35 / kg</div>
+            <button class="btn" onclick="addToCart('Potato', 35)">Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Freshora | Fresh Vegetables Delivered Daily 🥬
+</footer>
+
+<script>
+    function addToCart(name, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ name: name, price: price, quantity: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to cart!");
+    }
+</script>
+
+</body>
+</html>

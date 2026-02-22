@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freshora - My Profile</title>
+    <meta charset="UTF-8">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+            padding: 30px;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .profile-photo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-photo input {
+            margin-top: 10px;
+        }
+
+        .info {
+            margin-bottom: 20px;
+        }
+
+        .info input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        .recently-viewed {
+            margin-top: 20px;
+        }
+
+        .recently-viewed h2 {
+            margin-bottom: 10px;
+        }
+
+        .recent-item {
+            background: #f4f6f7;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        .suggestions {
+            margin-top: 30px;
+        }
+
+        .suggestions button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background: #16a085;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .suggestions button:hover {
+            background: #1abc9c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+        }
+
+        footer a {
+            color: #ffeaa7;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>My Profile</h1>
+
+<div class="profile-container">
+
+    <div class="profile-photo">
+        <img id="preview" src="https://via.placeholder.com/120" alt="Profile Photo">
+        <br>
+        <input type="file" onchange="loadPhoto(event)">
+    </div>
+
+    <div class="info">
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Address">
+        <input type="text" placeholder="Contact Number">
+        <input type="email" placeholder="Email">
+    </div>
+
+    <div class="recently-viewed">
+        <h2>Recently Viewed</h2>
+        <div id="recentList"></div>
+    </div>
+
+    <div class="suggestions">
+        <h2>Keep Shopping</h2>
+        <button onclick="location.href='home1.html'">Go to Home</button>
+        <button>View Fruits</button>
+        <button>View Vegetables</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>Need Help? Contact support@freshora.com</p>
+    <p>© 2026 Freshora | Designed by Shivanna</p>
+</footer>
+
+<script>
+    // Load Recently Viewed
+    let viewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
+    let container = document.getElementById("recentList");
+
+    viewed.slice(0,5).forEach(item => {
+        let div = document.createElement("div");
+        div.className = "recent-item";
+        div.textContent = item;
+        container.appendChild(div);
+    });
+
+    // Profile Photo Preview
+    function loadPhoto(event) {
+        let image = document.getElementById("preview");
+        image.src = URL.createObjectURL(event.target.files[0]);
+    }
+</script>
+
+</body>
+</html>

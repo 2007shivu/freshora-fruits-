@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freshora - Home</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f7;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:linear-gradient(135deg,#1abc9c,#16a085);
+    color:white;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.search-bar{
+    display:flex;
+    width:40%;
+}
+
+.search-bar input{
+    width:80%;
+    padding:8px;
+    border:none;
+    outline:none;
+}
+
+.search-bar button{
+    width:20%;
+    border:none;
+    background:#ffeaa7;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-icons a{
+    color:white;
+    text-decoration:none;
+}
+
+.nav-icons a:hover{
+    color:#ffeaa7;
+}
+
+/* ACCOUNT DROPDOWN */
+.account-dropdown{
+    position:relative;
+}
+
+.account-btn{
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    right:0;
+    background:white;
+    min-width:150px;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:10px;
+    color:black;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#f1f1f1;
+}
+
+.account-dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* BANNER */
+.banner{
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(135deg,#16a085,#1abc9c);
+    color:white;
+}
+
+.banner h1{
+    font-size:40px;
+}
+
+/* CATEGORY SECTION */
+.category-section{
+    padding:40px;
+    text-align:center;
+    background:white;
+}
+
+.category-section h2{
+    color:#16a085;
+    margin-bottom:25px;
+}
+
+.category-container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.category-box{
+    width:220px;
+    padding:15px;
+    background:#f9f9f9;
+    border-radius:12px;
+    text-decoration:none;
+    color:black;
+    transition:0.3s;
+}
+
+.category-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.category-box img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.category-box h3{
+    margin-top:10px;
+    color:#16a085;
+}
+
+/* PRODUCTS */
+.products{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+.product-card{
+    background:white;
+    width:250px;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+.product-card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:10px;
+}
+
+.cart-btn{
+    background:#16a085;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.cart-btn:hover{
+    background:#1abc9c;
+}
+
+.wish-btn{
+    background:#ffeaa7;
+    border:none;
+    padding:8px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.wish-btn:hover{
+    background:#f9ca24;
+}
+
+/* FOOTER */
+footer{
+    background:#16a085;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Freshora</div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search fresh products...">
+        <button>Search</button>
+    </div>
+
+    <div class="nav-icons">
+        <a href="account.html">Account</a>
+        <a href="cart.html">Cart 🛒</a>
+
+    </div>
+</nav>
+
+<!-- BANNER -->
+<section class="banner">
+    <h1>Fresh & Organic Products Delivered Fast</h1>
+    <p>Healthy Living Starts with Freshora</p>
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="category-section">
+    <h2>Shop by Category</h2>
+
+    <div class="category-container">
+        <a href="fruits.html" class="category-box">
+            <img src="mango.jpg">
+            <h3>Fruits</h3>
+        </a>
+
+        <a href="vegetables.html" class="category-box">
+            <img src="onion.jpg">
+            <h3>Vegetables</h3>
+        </a>
+
+        <a href="dryfruits.html" class="category-box">
+            <img src="cashew.avif">
+            <h3>Dry Fruits</h3>
+        </a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+    <div class="product-card" onclick="viewProduct('Apple')">
+        <img src="apple.jpg">
+        <h3>Fresh Apple</h3>
+        <p>₹120/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Fresh Apple',120)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Banana')">
+        <img src="banana.jpg">
+        <h3>Organic Banana</h3>
+        <p>₹60/dozen</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic Banana',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="orange.jpg">
+        <h3>Juicy Orange</h3>
+        <p>₹100/kg</p>
+        <div class="buttons">
+           <button class="cart-btn" onclick="addToCart('Organic orange',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="nuts.jpg">
+        <h3>Fresh nuts</h3>
+        <p>₹120/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="almonds.jpg">
+        <h3>Good Almonds</h3>
+        <p>₹1000/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="walnuts.jpg">
+        <h3>Walnuts for good health</h3>
+        <p>₹500/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="watermelon.jpg">
+        <h3>Juicy watermelon</h3>
+        <p>₹25/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="pinapple.jpg">
+        <h3>Healthy pinapple</h3>
+        <p>₹23/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="dragonfruit.jpg">
+        <h3>Fresh Dragon Fruit</h3>
+        <p>₹100/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="viewProduct('Orange')">
+        <img src="orange.jpg">
+        <h3>Juicy Orange</h3>
+        <p>₹100/kg</p>
+        <div class="buttons">
+            <button class="cart-btn" onclick="addToCart('Organic nuts',60)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>Freshora</h3>
+    <p>Freshness You Can Trust. Quality You Deserve.</p>
+    <p>© 2026 Freshora. All Rights Reserved.</p>
+    <p>Designed by Shivanna</p>
+</footer>
+
+<script>
+
+/* ADD TO CART FUNCTION */
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Product added to cart!");
+}
+
+/* RECENTLY VIEWED */
+function viewProduct(productName){
+    let viewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
+
+    if(!viewed.includes(productName)){
+        viewed.unshift(productName);
+    }
+
+    localStorage.setItem("recentlyViewed", JSON.stringify(viewed));
+}
+
+
+
+</script>
+
+</body>
+</html>
